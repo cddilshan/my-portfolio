@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Network & Security Engineer</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0A0A0A',
+            card: '#141414',
+            accent: '#CCFF00',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0A0A0A;
+      color: #F5F5F5;
+      font-family: 'Inter', sans-serif;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    a, button { cursor: none; }
+
+    /* Navbar entrance */
+    @keyframes navDrop {
+      0% { opacity: 0; transform: translateY(-100%); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-nav {
+      animation: navDrop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Animated underline for links */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: #CCFF00;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Pulsing neon section square */
+    @keyframes squarePing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(204, 255, 0, 0.6); }
+      50% { box-shadow: 0 0 0 6px rgba(204, 255, 0, 0); }
+    }
+    .section-dot {
+      animation: squarePing 2.2s infinite;
+    }
+
+    /* Outlined big numbers */
+    .outline-num {
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+      color: transparent;
+      transition: -webkit-text-stroke 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover .outline-num {
+      -webkit-text-stroke: 1.5px rgba(10, 10, 10, 0.35);
+      transform: translateX(8px);
+    }
+
+    /* 3D Tilt smoothness */
+    .project-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Portrait bottom fade */
+    .portrait-mask {
+      -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    }
+
+    /* Scroll Reveal Animation */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    
+
+    /* Tech Stack Cascade & Spotlight Hover */
+    .stack-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.2s ease;
+    }
+    #stack-wall.is-visible .stack-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #stack-wall:hover .stack-item:not(:hover) {
+      opacity: 0.3;
+    }
+    .stack-item:hover {
+      transform: scale(1.04) !important;
+      color: #CCFF00;
+    }
+
+    /* Credentials Left Neon Accent Bar Animation */
+    .cred-row {
+      position: relative;
+      overflow: hidden;
+    }
+    .cred-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      background-color: #CCFF00;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cred-row:hover::before {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+
+    /* Hero entrance animations */
+    @keyframes heroSlideUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes photoReveal {
+      0% { opacity: 0; transform: scale(1.06); filter: grayscale(100%) contrast(125%) brightness(40%); }
+      100% { opacity: 1; transform: scale(1); filter: grayscale(100%) contrast(125%) brightness(90%); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.4); opacity: 0.4; }
+    }
+
+    .animate-hero-text {
+      opacity: 0;
+      animation: heroSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+    }
+    .animate-hero-sub {
+      opacity: 0;
+      animation: heroSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+    }
+    .animate-photo {
+      animation: photoReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+    .animate-scroll-line {
+      transform-origin: top;
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Card filter animation */
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card-animate {
+      animation: cardPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media (hover: none) {
+      body, a, button { cursor: auto; }
+      #custom-cursor { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-black">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-accent z-50 w-0 transition-none"></div>
+
+  <!-- Smooth Custom Cursor -->
+  <div id="custom-cursor" class="fixed top-0 left-0 pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 transition-[width,height,background-color,border] duration-200 ease-out flex items-center justify-center w-3 h-3 rounded-full bg-accent">
+    <span id="cursor-text" class="hidden text-xs font-semibold text-accent tracking-wide">Read</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-40 bg-bg/80 backdrop-blur-md border-b border-white/5 animate-nav">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
+      <a href="#" class="font-display text-xl tracking-wider uppercase text-white hover:text-accent transition duration-300">DILSHAN DISANAYAKA</a>
+      <div class="hidden md:flex items-center gap-8 text-xs font-medium text-neutral-400">
+        <a href="#about" class="nav-link hover:text-white transition">About</a>
+        <a href="#work" class="nav-link hover:text-white transition">Work</a>
+        <a href="#stack" class="nav-link hover:text-white transition">Stack</a>
+        <a href="#credentials" class="nav-link hover:text-white transition">Credentials</a>
+        <a href="#contact" class="nav-link hover:text-white transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-10 flex flex-col justify-between">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+      
+      <!-- Left: Interactive Dot Matrix Name & Tagline -->
+      <div class="lg:col-span-7 z-10">
+        <canvas id="dot-matrix-name" class="w-full max-w-2xl mb-10 block"></canvas>
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end mt-6">
+          <div class="md:col-span-6 animate-hero-text">
+            <h1 class="font-display text-4xl md:text-5xl uppercase leading-[0.95] tracking-wide">
+              AN ENGINEER WHO <span class="text-accent">SECURES</span><br>
+              WHAT HE CONNECTS
+            </h1>
+          </div>
+          <div class="md:col-span-6 text-xs text-neutral-400 leading-relaxed space-y-2 animate-hero-sub">
+            <p>Network &amp; Cybersecurity Enthusiast. Based in Colombo, Sri Lanka.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: B&W Portrait Photo -->
+      <div class="lg:col-span-5 relative flex justify-center lg:justify-end overflow-hidden">
+        <!-- සැලකිය යුතුයි: Vercel / Online දාද්දී e:\... වෙනුවට photo එක HTML file එක ළඟටම දාලා "my photo.png.png" විදිහට දෙන්න -->
+        <img 
+          src="my portfo.png" 
+          alt="Portrait" 
+          class="w-72 md:w-96 object-cover portrait-mask animate-photo transition-transform duration-700 hover:scale-[1.03]"
+        />
+      </div>
+    </div>
+
+    <!-- Animated Scroll Indicator -->
+    <div class="flex justify-end items-center gap-3 text-xs text-neutral-500 animate-hero-sub">
+      <div class="w-[1px] h-7 bg-accent animate-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- 01 ABOUT SECTION -->
+  <section id="about" class="max-w-7xl mx-auto px-6 md:px-12 py-24 border-t border-white/10">
+    <div data-reveal class="flex items-center gap-3 mb-10">
+      <span class="w-2 h-2 bg-accent inline-block section-dot"></span>
+      <span class="font-display text-lg tracking-wider">01</span>
+      <span class="text-xs text-neutral-400">About</span>
+    </div>
+
+    <h2 data-reveal style="transition-delay: 100ms;" class="text-3xl md:text-5xl font-medium leading-[1.15] max-w-4xl tracking-tight">
+      My work is driven by 
+      <span class="text-accent">cybersecurity defense,</span> 
+      threat analysis, and core network architecture. Turning exposed attack surfaces into 
+      <span class="text-accent">hardened, secure systems</span> is the throughline.
+    </h2>
+
+    <p data-reveal style="transition-delay: 200ms;" class="mt-8 text-sm text-neutral-400 max-w-2xl leading-relaxed">
+      Second-year ICT Honours undergraduate at General Sir John Kotelawala Defence University (KDU), specializing in Network &amp; Security with a strong passion for Cybersecurity. Focused on threat detection, system hardening, vulnerability assessment, and maintaining secure network foundations.
+    </p>
+  </section>
+
+  <!-- 02 SELECTED WORK SECTION -->
+  <section id="work" class="max-w-7xl mx-auto px-6 md:px-12 py-24 border-t border-white/10">
+    <div data-reveal class="flex items-center gap-3 mb-6">
+      <span class="w-2 h-2 bg-accent inline-block section-dot"></span>
+      <span class="font-display text-lg tracking-wider">02</span>
+      <span class="text-xs text-neutral-400">Selected work</span>
+    </div>
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+      <h2 data-reveal style="transition-delay: 100ms;" class="font-display text-6xl md:text-8xl uppercase leading-[0.88] tracking-tight">
+        SYSTEMS THAT<br>SHIPPED LIVE
+      </h2>
+
+      <!-- Filter Tabs -->
+      <div data-reveal style="transition-delay: 200ms;" class="flex flex-col items-start lg:items-end gap-4">
+        <div class="font-display text-2xl">
+          <span class="text-accent" id="visible-count">03</span> <span class="text-neutral-600">/ 03</span>
+        </div>
+        <div class="flex flex-wrap border border-white/15 p-1 bg-card text-xs">
+          <button onclick="filterCards('all', this)" class="filter-btn px-4 py-2 bg-accent text-black font-semibold transition-all duration-200">All Work (3)</button>
+          <button onclick="filterCards('fullstack', this)" class="filter-btn px-4 py-2 text-neutral-400 hover:text-white transition-all duration-200">Production Systems</button>
+          <button onclick="filterCards('ai', this)" class="filter-btn px-4 py-2 text-neutral-400 hover:text-white transition-all duration-200">Security &amp; Tools</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="cards-container">
+      
+      <!-- Card 01 -->
+      <div data-reveal data-category="fullstack" style="transition-delay: 100ms;" class="project-card group relative bg-card border border-white/10 p-7 h-96 flex flex-col justify-between transition-colors duration-300 hover:bg-accent hover:border-accent hover:text-black">
+        <div class="flex justify-between items-center text-xs text-neutral-500 group-hover:text-black/70 transition-colors">
+          <span>Freelance Full-Stack Developer</span>
+          <span>01 / 03</span>
+        </div>
+        <div class="outline-num font-display text-8xl leading-none select-none">01</div>
+        <div class="transition-transform duration-300 group-hover:translate-x-1">
+          <h3 class="text-xl font-semibold mb-2">Web development</h3>
+          <p class="text-xs text-neutral-400 group-hover:text-black/80 line-clamp-2">Use HTML &amp; CSS &amp; JAVA</p>
+        </div>
+      </div>
+
+      <!-- Card 02 -->
+      <div data-reveal data-category="ai" style="transition-delay: 200ms;" class="project-card group relative bg-card border border-white/10 p-7 h-96 flex flex-col justify-between transition-colors duration-300 hover:bg-accent hover:border-accent hover:text-black">
+        <div class="flex justify-between items-center text-xs text-neutral-500 group-hover:text-black/70 transition-colors">
+          <span>Security Engineer</span>
+          <span>02 / 03</span>
+        </div>
+        <div class="outline-num font-display text-8xl leading-none select-none">02</div>
+        <div class="transition-transform duration-300 group-hover:translate-x-1">
+          <h3 class="text-xl font-semibold mb-2">Password Generator</h3>
+          <p class="text-xs text-neutral-400 group-hover:text-black/80 line-clamp-2">Auto password generated with strong cryptographic rules</p>
+        </div>
+      </div>
+
+      <!-- Card 03 -->
+      <div data-reveal data-category="fullstack" style="transition-delay: 300ms;" class="project-card group relative bg-card border border-white/10 p-7 h-96 flex flex-col justify-between transition-colors duration-300 hover:bg-accent hover:border-accent hover:text-black">
+        <div class="flex justify-between items-center text-xs text-neutral-500 group-hover:text-black/70 transition-colors">
+          <span>Network Engineer</span>
+          <span>03 / 03</span>
+        </div>
+        <div class="outline-num font-display text-8xl leading-none select-none">03</div>
+        <div class="transition-transform duration-300 group-hover:translate-x-1">
+          <h3 class="text-xl font-semibold mb-2">Firewall</h3>
+          <p class="text-xs text-neutral-400 group-hover:text-black/80 line-clamp-2">Traffic filtering &amp; rule checking</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 CORE TECHNICAL STACK & CAPABILITIES -->
+  <section id="stack" class="max-w-7xl mx-auto px-6 md:px-12 py-24 border-t border-white/10">
+    <div data-reveal class="flex items-center gap-3 mb-12">
+      <span class="w-2 h-2 bg-accent inline-block section-dot"></span>
+      <span class="font-display text-lg tracking-wider">03</span>
+      <span class="text-xs text-neutral-400">Core technical stack &amp; capabilities</span>
+    </div>
+
+    <div id="stack-wall" data-reveal class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] uppercase leading-[1.08] tracking-normal text-[#EBEBEB] select-none">
+      <span class="stack-item inline-block">HTML &amp; CSS</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">PHP</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">PYTHON</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">C++</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">JAVASCRIPT</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">RESPONSIVE DESIGN</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">MYSQL</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">VISUAL STUDIO CODE</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">CODE BLOCKS</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">WINDOWS</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">CYBERSECURITY FUNDAMENTALS</span>
+      <span class="text-neutral-700 mx-1.5 md:mx-2.5">/</span>
+      <span class="stack-item inline-block">NETWORKING BASICS</span>
+    </div>
+  </section>
+
+  <!-- 04 EXPERIENCE, EDUCATION, HONOURS & CREDENTIALS -->
+  <section id="credentials" class="max-w-7xl mx-auto px-6 md:px-12 py-24 border-t border-white/10">
+    <div data-reveal class="flex items-center gap-3 mb-6">
+      <span class="w-2 h-2 bg-accent inline-block section-dot"></span>
+      <span class="font-display text-lg tracking-wider">04</span>
+      <span class="text-xs text-neutral-400">Experience, education, honours &amp; credentials</span>
+    </div>
+
+    <h2 data-reveal style="transition-delay: 100ms;" class="font-display text-5xl md:text-7xl uppercase leading-[0.9] tracking-tight mb-14">
+      EDUCATION &amp;<br><span class="text-accent">CREDENTIALS</span>
+    </h2>
+
+    <!-- A. EDUCATION & ACADEMIC TIMELINE -->
+    <div class="space-y-4 mb-20">
+      <p data-reveal class="text-xs uppercase tracking-widest text-neutral-500 mb-4">Academic Journey</p>
+
+      <!-- 1. University (KDU) -->
+      <div data-reveal style="transition-delay: 100ms;" class="cred-row group bg-card border border-white/10 hover:border-white/25 p-6 md:p-8 transition-all duration-300 hover:translate-x-1.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-3 text-xs">
+            <span class="px-2 py-0.5 bg-accent text-black font-semibold uppercase tracking-wider text-[10px]">Undergraduate</span>
+            <span class="text-neutral-500">2025 — Present</span>
+          </div>
+          <h3 class="text-lg md:text-xl font-semibold group-hover:text-accent transition-colors">BT (Hons) in Information &amp; Communication Technology</h3>
+          <p class="text-xs text-neutral-400">General Sir John Kotelawala Defence University (KDU) · Focus Area: Network &amp; Security</p>
+        </div>
+        <div class="md:text-right shrink-0">
+          <span class="font-display text-2xl md:text-3xl text-white group-hover:text-accent transition-colors">2ND YEAR</span>
+          <p class="text-xs text-neutral-500">Current GPA: X.XX</p>
+        </div>
+      </div>
+
+      <!-- 2. Secondary Education -->
+      <div data-reveal style="transition-delay: 150ms;" class="cred-row group bg-card border border-white/10 hover:border-white/25 p-6 md:p-8 transition-all duration-300 hover:translate-x-1.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="flex items-center gap-3 text-xs">
+            <span class="px-2 py-0.5 border border-white/20 text-neutral-300 font-medium uppercase tracking-wider text-[10px]">Secondary Education</span>
+            <span class="text-neutral-500">2015 — 2023</span>
+          </div>
+          <h3 class="text-lg md:text-xl font-semibold group-hover:text-accent transition-colors">Ibbagamuwa Central College</h3>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            There, I completed my Advanced Level studies after successfully passing the Ordinary Level examination. For my Advanced Level studies, I followed the Technology stream: Engineering Technology, Science for Technology, and Information and Communication Technology (ICT).
+          </p>
+        </div>
+        <div class="md:text-right shrink-0">
+          <span class="font-display text-2xl md:text-3xl text-accent">G.C.E. A/L &amp; O/L</span>
+          <p class="text-xs text-neutral-500">Technology Stream (ET · SFT · ICT)</p>
+        </div>
+      </div>
+
+      <!-- 3. Primary Education -->
+      <div data-reveal style="transition-delay: 200ms;" class="cred-row group bg-card border border-white/10 hover:border-white/25 p-6 md:p-8 transition-all duration-300 hover:translate-x-1.5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="flex items-center gap-3 text-xs">
+            <span class="px-2 py-0.5 border border-white/20 text-neutral-300 font-medium uppercase tracking-wider text-[10px]">Primary Education</span>
+            <span class="text-neutral-500">2010 — 2014</span>
+          </div>
+          <h3 class="text-lg md:text-xl font-semibold group-hover:text-accent transition-colors">Wanekolaniya Primary School</h3>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            Passed the Grade 5 scholarship exam with 172 Marks.
+          </p>
+        </div>
+        <div class="md:text-right shrink-0">
+          <span class="font-display text-2xl md:text-3xl text-white group-hover:text-accent transition-colors">172 / 200</span>
+          <p class="text-xs text-neutral-500">Grade 5 Scholarship Exam</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. CERTIFICATIONS & EXTRA ACTIVITIES (2-COLUMN GRID) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 pt-12 border-t border-white/10">
+      
+      <!-- Left: Certifications & Credentials -->
+      <div>
+        <p data-reveal class="text-xs uppercase tracking-widest text-neutral-500 mb-6">Certifications &amp; Credentials</p>
+        <div class="space-y-4">
+          
+          <div data-reveal style="transition-delay: 100ms;" class="cred-row group bg-card border border-white/10 p-5 hover:border-white/25 hover:translate-x-1.5 transition-all duration-300">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <h4 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Cybersecurity Fundamentals</h4>
+                <p class="text-xs text-neutral-400 mt-1">Cisco Networking Academy / Issuer</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-accent font-mono">2025</span>
+                <span class="text-xs text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">↗</span>
+              </div>
+            </div>
+          </div>
+
+          <div data-reveal style="transition-delay: 180ms;" class="cred-row group bg-card border border-white/10 p-5 hover:border-white/25 hover:translate-x-1.5 transition-all duration-300">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <h4 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">Networking Basics</h4>
+                <p class="text-xs text-neutral-400 mt-1">Cisco Networking Academy</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-accent font-mono">2025</span>
+                <span class="text-xs text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">↗</span>
+              </div>
+            </div>
+          </div>
+
+          <div data-reveal style="transition-delay: 260ms;" class="cred-row group bg-card border border-white/10 p-5 hover:border-white/25 hover:translate-x-1.5 transition-all duration-300">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <h4 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">PHP Fundamentals &amp; Web Development</h4>
+                <p class="text-xs text-neutral-400 mt-1">SoloLearn / Institute</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-accent font-mono">2024</span>
+                <span class="text-xs text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">↗</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Extra-Curricular Activities & Leadership -->
+      <div>
+        <p data-reveal class="text-xs uppercase tracking-widest text-neutral-500 mb-6">Extra-Curricular Activities &amp; Honours</p>
+        <div class="space-y-4">
+          
+          <div data-reveal style="transition-delay: 100ms;" class="cred-row group bg-card border border-white/10 p-5 hover:border-white/25 hover:translate-x-1.5 transition-all duration-300">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <h4 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">[Leadership / Club Role]</h4>
+                <p class="text-xs text-neutral-400 mt-1">[School / KDU Society] · Organized tech events &amp; workshops</p>
+              </div>
+              <span class="text-xs text-neutral-500 font-mono shrink-0">2022 — 2023</span>
+            </div>
+          </div>
+
+          <div data-reveal style="transition-delay: 180ms;" class="cred-row group bg-card border border-white/10 p-5 hover:border-white/25 hover:translate-x-1.5 transition-all duration-300">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <h4 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">[Sports / Volunteer / Competition]</h4>
+                <p class="text-xs text-neutral-400 mt-1">Short description of your achievement or participation</p>
+              </div>
+              <span class="text-xs text-neutral-500 font-mono shrink-0">2021 — 2023</span>
+            </div>
+          </div>
+
+          <div data-reveal style="transition-delay: 260ms;" class="cred-row group bg-card border border-white/10 p-5 hover:border-white/25 hover:translate-x-1.5 transition-all duration-300">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <h4 class="text-sm font-semibold text-white group-hover:text-accent transition-colors">[University Club / Hackathon / Other]</h4>
+                <p class="text-xs text-neutral-400 mt-1">Active member participating in Capture The Flag &amp; networking labs</p>
+              </div>
+              <span class="text-xs text-accent font-mono shrink-0">Present</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" data-reveal class="max-w-7xl mx-auto px-6 md:px-12 py-16 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-neutral-500">
+    <p>© 2026 DILSHAN DISANAYAKA. Built with precision.</p>
+    <div class="flex items-center gap-6">
+      <a href="#" target="_blank" class="nav-link hover:text-accent transition">GitHub</a>
+      <a href="#" target="_blank" class="nav-link hover:text-accent transition">LinkedIn</a>
+      <a href="mailto:you@example.com" class="nav-link hover:text-accent transition">Email</a>
+      <a href="#" class="ml-2 px-3 py-1.5 border border-white/15 hover:border-accent hover:text-accent transition-all duration-300 hover:-translate-y-0.5">Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ANIMATION SCRIPTS -->
+  <script>
+    // 1. Top Scroll Progress Bar
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / docHeight) * 100;
+      progressBar.style.width = `${progress}%`;
+    });
+
+    // 2. Smooth Lerp Custom Cursor + Interactive States
+    const cursor = document.getElementById('custom-cursor');
+    const cursorText = document.getElementById('cursor-text');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let cursorX = mouseX, cursorY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.18;
+      cursorY += (mouseY - cursorY) * 0.18;
+      cursor.style.left = cursorX + 'px';
+      cursor.style.top = cursorY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Cursor "Read" badge on project cards + 3D Tilt
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        cursor.classList.remove('w-3', 'h-3', 'bg-accent');
+        cursor.classList.add('w-20', 'h-20', 'bg-bg', 'border', 'border-white/20', 'shadow-2xl');
+        cursorText.classList.remove('hidden');
+      });
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-8px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        cursor.classList.add('w-3', 'h-3', 'bg-accent');
+        cursor.classList.remove('w-20', 'h-20', 'bg-bg', 'border', 'border-white/20', 'shadow-2xl');
+        cursorText.classList.add('hidden');
+        card.style.transform = '';
+      });
+    });
+
+    // Cursor ring on links, buttons & stack words
+    document.querySelectorAll('a, button, .stack-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.classList.remove('w-3', 'h-3', 'bg-accent');
+        cursor.classList.add('w-8', 'h-8', 'bg-transparent', 'border', 'border-accent');
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.classList.add('w-3', 'h-3', 'bg-accent');
+        cursor.classList.remove('w-8', 'h-8', 'bg-transparent', 'border', 'border-accent');
+      });
+    });
+
+    // 3. Interactive Physics Dot-Matrix Name (Auto-fit font size)
+    function initInteractiveDotMatrix(lines) {
+      const canvas = document.getElementById('dot-matrix-name');
+      const ctx = canvas.getContext('2d');
+      const width = 760;
+      const height = 340;
+      canvas.width = width;
+      canvas.height = height;
+
+      const offscreen = document.createElement('canvas');
+      offscreen.width = width;
+      offscreen.height = height;
+      const octx = offscreen.getContext('2d');
+
+      // Automatically fit longest line cleanly inside canvas
+      let fontSize = 155;
+      octx.font = `${fontSize}px Anton, sans-serif`;
+      const maxTextWidth = Math.max(...lines.map(l => octx.measureText(l).width));
+      if (maxTextWidth > width - 20) {
+        fontSize = Math.floor(fontSize * ((width - 20) / maxTextWidth));
+      }
+
+      octx.fillStyle = '#FFFFFF';
+      octx.font = `${fontSize}px Anton, sans-serif`;
+      octx.textBaseline = 'top';
+      lines.forEach((line, idx) => octx.fillText(line, 0, idx * (fontSize + 12)));
+
+      const imgData = octx.getImageData(0, 0, width, height).data;
+      const gap = 8;
+      const radius = 2.4;
+      const dots = [];
+
+      for (let y = 0; y < height; y += gap) {
+        for (let x = 0; x < width; x += gap) {
+          if (imgData[(y * width + x) * 4 + 3] > 128) {
+            dots.push({
+              ox: x, oy: y,
+              x: x + (Math.random() - 0.5) * 60,
+              y: y + 40 + Math.random() * 40,
+              vx: 0, vy: 0,
+              scale: 0,
+              delay: (x / width) * 20
+            });
+          }
+        }
+      }
+
+      let pointer = { x: -9999, y: -9999 };
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = (e.clientX - rect.left) * (width / rect.width);
+        pointer.y = (e.clientY - rect.top) * (height / rect.height);
+      });
+      canvas.addEventListener('mouseleave', () => {
+        pointer.x = -9999;
+        pointer.y = -9999;
+      });
+
+      let frame = 0;
+      function animateDots() {
+        ctx.clearRect(0, 0, width, height);
+        frame++;
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          if (frame > d.delay && d.scale < 1) {
+            d.scale = Math.min(1, d.scale + 0.08);
+          }
+
+          const dx = pointer.x - d.x;
+          const dy = pointer.y - d.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const maxDist = 85;
+          let isNear = false;
+
+          if (dist < maxDist && dist > 0) {
+            isNear = true;
+            const force = (maxDist - dist) / maxDist;
+            d.vx -= (dx / dist) * force * 4.5;
+            d.vy -= (dy / dist) * force * 4.5;
+          }
+
+          d.vx += (d.ox - d.x) * 0.09;
+          d.vy += (d.oy - d.y) * 0.09;
+          d.vx *= 0.80;
+          d.vy *= 0.80;
+
+          d.x += d.vx;
+          d.y += d.vy;
+
+          ctx.fillStyle = isNear ? '#CCFF00' : '#EBEBEB';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, radius * d.scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(animateDots);
+      }
+      animateDots();
+    }
+
+    document.fonts.ready.then(() => {
+      initInteractiveDotMatrix(['DILSHAN', 'DISANAYAKA']);
+    });
+
+    // 4. Stagger Tech Stack Words Automatically
+    document.querySelectorAll('.stack-item').forEach((item, index) => {
+      item.style.transitionDelay = `${index * 45}ms`;
+    });
+
+    // 5. Scroll Reveal + Stat Number Counter (Repeats every scroll!)
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+
+          const counters = entry.target.querySelectorAll('.stat-num');
+          counters.forEach(counter => {
+            if (counter.dataset.animated) return;
+            counter.dataset.animated = "true";
+
+            const target = parseFloat(counter.dataset.target);
+            const decimals = parseInt(counter.dataset.decimals);
+            const duration = 1400;
+            const start = performance.now();
+
+            function updateCounter(now) {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = target * eased;
+              counter.textContent = current.toFixed(decimals);
+              if (progress < 1) requestAnimationFrame(updateCounter);
+              else counter.textContent = target.toFixed(decimals);
+            }
+            requestAnimationFrame(updateCounter);
+          });
+        } else {
+          // Screen එකෙන් එළියට ගියාම reset වෙනවා (ආපහු scroll කරද්දී අලුතින් animate වෙන්න)
+          entry.target.classList.remove('is-visible');
+          entry.target.querySelectorAll('.stat-num').forEach(counter => {
+            delete counter.dataset.animated;
+            counter.textContent = (0).toFixed(parseInt(counter.dataset.decimals));
+          });
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+    // 6. Animated Filter Tabs
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-accent', 'text-black', 'font-semibold');
+        b.classList.add('text-neutral-400');
+      });
+      btn.classList.add('bg-accent', 'text-black', 'font-semibold');
+      btn.classList.remove('text-neutral-400');
+
+      let count = 0;
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.classList.remove('card-animate');
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+          void card.offsetWidth;
+          card.style.animationDelay = `${count * 70}ms`;
+          card.classList.add('card-animate');
+          count++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('visible-count').textContent = `0${count}`;
+    }
+  </script>
+</body>
+</html>
