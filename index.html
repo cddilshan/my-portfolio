@@ -767,7 +767,7 @@
             requestAnimationFrame(updateCounter);
           });
         } else {
-          // Screen එකෙන් එළියට ගියාම reset වෙනවා (ආපහු scroll කරද්දී අලුතින් animate වෙන්න)
+         // 7. always animation
           entry.target.classList.remove('is-visible');
           entry.target.querySelectorAll('.stat-num').forEach(counter => {
             delete counter.dataset.animated;
